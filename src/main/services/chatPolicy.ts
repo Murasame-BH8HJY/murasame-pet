@@ -20,7 +20,10 @@ export function applyBlockedTerms(input: string, blockedTerms: string[]): string
 }
 
 export function buildMessages(config: AppConfig, userText: string): Message[] {
-  const safeInput = applyBlockedTerms(clampText(userText, config.safety.maxInputChars), config.safety.blockedTerms);
+  const safeInput = clampText(
+    applyBlockedTerms(userText, config.safety.blockedTerms),
+    config.safety.maxInputChars,
+  );
   const system = `${config.persona.systemPrompt}\n请始终使用中文回复，语气${config.persona.style}，并控制在${config.deepseek.maxResponseChars}字以内。`;
 
   return [
@@ -31,5 +34,5 @@ export function buildMessages(config: AppConfig, userText: string): Message[] {
 
 export function normalizeOutput(text: string, config: AppConfig): string {
   const maxChars = Math.min(config.safety.maxOutputChars, config.deepseek.maxResponseChars);
-  return applyBlockedTerms(clampText(text, maxChars), config.safety.blockedTerms);
+  return clampText(applyBlockedTerms(text, config.safety.blockedTerms), maxChars);
 }

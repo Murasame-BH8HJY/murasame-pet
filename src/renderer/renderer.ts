@@ -88,13 +88,14 @@ function renderBubble(payload: ChatResponse): void {
 }
 
 async function speakJapanese(payload: TtsSpeakPayload): Promise<void> {
-  if (!('speechSynthesis' in window)) {
+  const synth = (window as Window & { speechSynthesis?: SpeechSynthesis }).speechSynthesis;
+  if (!synth) {
     await window.desktopPet.notifyTtsState('error', 'speechSynthesis unavailable');
     return;
   }
 
   if (!payload.text) {
-    window.speechSynthesis.cancel();
+    synth.cancel();
     await window.desktopPet.notifyTtsState('ended');
     return;
   }
@@ -115,8 +116,8 @@ async function speakJapanese(payload: TtsSpeakPayload): Promise<void> {
     void window.desktopPet.notifyTtsState('error', 'speech synthesis error');
   };
 
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utter);
+  synth.cancel();
+  synth.speak(utter);
 }
 
 function setupDragMove(): void {

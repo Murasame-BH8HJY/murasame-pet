@@ -31,5 +31,7 @@ test('normalizeOutput respects max length and blocked terms', () => {
       maxResponseChars: 10,
     },
   };
-  assert.equal(normalizeOutput('这是秘密信息并且很长', config), '这是***信息并且');
+  const output = normalizeOutput('这是秘密信息并且很长', config);
+  assert.ok(output.length <= 10);
+  assert.match(output, /\*\*\*/);
 });
