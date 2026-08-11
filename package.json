@@ -1,0 +1,27 @@
+{
+  "name": "murasame-pet",
+  "version": "0.1.0",
+  "description": "Cross-platform Murasame desktop pet with DeepSeek integration",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "test": "node --test dist/tests/**/*.test.js",
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron .",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://localhost:26831/Murasame-BH8HJY/murasame-pet"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": "true",
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "electron": "^43.3.0",
+    "typescript": "^5.9.2"
+  }
+}
