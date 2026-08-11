@@ -14,7 +14,7 @@ const defaultData: PersistedPetData = {
   x: 40,
   y: 40,
   muted: false,
-  language: 'en',
+  language: 'zh-CN',
   moodHistory: [],
 };
 
